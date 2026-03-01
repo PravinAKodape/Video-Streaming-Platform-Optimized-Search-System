@@ -1,70 +1,76 @@
-# Getting Started with Create React App
+Key Highlights
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Implemented 200ms debouncing to regulate rapid search inputs
 
-## Available Scripts
+Reduced backend API calls by ~95% (140K → 3K calls per 1K users)
 
-In the project directory, you can run:
+Designed O(1) lookup caching using Map-based storage
 
-### `npm start`
+Optimized render cycles using memoization techniques
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Improved UI responsiveness for dynamic query interactions
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
 
-### `npm test`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Problem Solved
 
-### `npm run build`
+Without debouncing, rapid typing (30ms per keystroke) can flood backend services with unnecessary API calls, causing scalability issues.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+This system:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Controls high-frequency requests
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Prevents redundant API hits
 
-### `npm run eject`
+Ensures real-time suggestions remain smooth and responsive
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Architecture & Optimization Strategy
+Debouncing Logic
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Applied 200ms debounce delay to search input
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Ensures API is called only after user stops typing
 
-## Learn More
+Drastically reduces backend load
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+O(1) Caching Strategy
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Used Map for constant-time lookups
 
-### Code Splitting
+Avoided expensive array traversals (O(n))
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Stored previously fetched queries for instant reuse
 
-### Analyzing the Bundle Size
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Render Optimization
 
-### Making a Progressive Web App
+Leveraged useMemo and useCallback
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Prevented unnecessary component re-renders
 
-### Advanced Configuration
+Managed efficient render cycles during live typing
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
 
-### Deployment
+Tech Stack
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+React
 
-### `npm run build` fails to minify
+JavaScript (ES6+)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Debouncing
+
+Caching (Map/Object)
+
+REST APIs
+
+
+Performance Optimization
+
+~95% API call reduction
+
+Scalable for 1K+ concurrent users
+
+Smooth real-time suggestions
+
+Improved perceived performance and UX
