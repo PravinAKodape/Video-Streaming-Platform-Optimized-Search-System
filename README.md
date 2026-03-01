@@ -12,7 +12,7 @@ Improved UI responsiveness for dynamic query interactions
 
 
 
-Problem Solved
+1) Problem Solved
 
 Without debouncing, rapid typing (30ms per keystroke) can flood backend services with unnecessary API calls, causing scalability issues.
 
@@ -25,7 +25,7 @@ Prevents redundant API hits
 Ensures real-time suggestions remain smooth and responsive
 
 
-Architecture & Optimization Strategy
+2) Architecture & Optimization Strategy
 Debouncing Logic
 
 Applied 200ms debounce delay to search input
@@ -43,7 +43,7 @@ Avoided expensive array traversals (O(n))
 Stored previously fetched queries for instant reuse
 
 
-Render Optimization
+3) Render Optimization
 
 Leveraged useMemo and useCallback
 
@@ -52,7 +52,7 @@ Prevented unnecessary component re-renders
 Managed efficient render cycles during live typing
 
 
-Tech Stack
+4) Tech Stack
 
 React
 
@@ -65,7 +65,7 @@ Caching (Map/Object)
 REST APIs
 
 
-Performance Optimization
+5) Performance Optimization
 
 ~95% API call reduction
 
